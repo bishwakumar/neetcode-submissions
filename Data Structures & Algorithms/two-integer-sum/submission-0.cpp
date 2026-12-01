@@ -1,18 +1,14 @@
 class Solution {
 public:
     std::vector<int> twoSum(std::vector<int>& nums, int target) {
-        std::unordered_map<int, int> num_map; 
-        
-        for (int i = 0; i < nums.size(); i++) {
-            int complement = target - nums[i];
-            
-            if (num_map.find(complement) != num_map.end()) {
-                return {num_map[complement], i};
+        std::unordered_map<int, int> num_map;
+
+        for(int num=0; num < nums.size(); num++){
+            int complement = target - nums[num];
+            if(num_map.count(complement)){
+                return { num_map[complement], num};
             }
-            
-            num_map[nums[i]] = i;
+            num_map[nums[num]]= num;
         }
-        
-        return {}; 
     }
 };
